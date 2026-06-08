@@ -6,16 +6,18 @@ const shows = [
     title: "Friday Night",
     emphasis: "Breaks",
     kit: "kit-blue",
-    player: "Friday",
-    signature: "TCS"
+    player: "Chelsea FC",
+    signature: "TCS",
+    number: "19"
   },
   {
     label: "Upcoming",
     title: "Sunday Funday",
     emphasis: "Breaks",
     kit: "kit-red",
-    player: "Sunday",
-    signature: "Hit"
+    player: "Liverpool",
+    signature: "Hit",
+    number: "9"
   }
 ];
 
@@ -31,26 +33,31 @@ const reviews = [
   { avatar: "J", name: "jameswills86", date: "15/05/2026", rating: "5.0", text: "Perfect" }
 ];
 
-function createSlabCard({ kit = "kit-red", player = "Player", signature = "Auto", extraClass = "" }) {
-  const article = document.createElement("article");
-  article.className = `slab-card ${kit} ${extraClass}`.trim();
-  article.setAttribute("data-player", player);
-  article.setAttribute("data-signature", signature);
-
-  article.innerHTML = `
+function buildCardMarkup({ player = "Player", signature = "Auto", number = "10" }) {
+  return `
     <div class="card-top"></div>
     <div class="card-frame">
+      <div class="card-bg"></div>
+
       <div class="player-figure">
         <div class="player-head"></div>
+        <div class="player-hair"></div>
+        <div class="player-neck"></div>
         <div class="player-body"></div>
+        <div class="player-chest-number">${number}</div>
+        <div class="player-shorts"></div>
         <div class="player-legs"></div>
+        <div class="player-socks"></div>
+        <div class="player-boots"></div>
       </div>
+
+      <div class="card-shine"></div>
       <div class="card-glow"></div>
     </div>
+    <div class="card-rating-bar"></div>
     ${signature ? `<div class="card-signature">${signature}</div>` : ""}
     <div class="card-name">${player}</div>
   `;
-  return article;
 }
 
 function hydrateStaticCards() {
@@ -58,20 +65,19 @@ function hydrateStaticCards() {
     if (card.children.length > 0) return;
     const player = card.dataset.player || "Player";
     const signature = card.dataset.signature || "";
-    card.innerHTML = `
-      <div class="card-top"></div>
-      <div class="card-frame">
-        <div class="player-figure">
-          <div class="player-head"></div>
-          <div class="player-body"></div>
-          <div class="player-legs"></div>
-        </div>
-        <div class="card-glow"></div>
-      </div>
-      ${signature ? `<div class="card-signature">${signature}</div>` : ""}
-      <div class="card-name">${player}</div>
-    `;
+    const number = card.dataset.number || "10";
+    card.innerHTML = buildCardMarkup({ player, signature, number });
   });
+}
+
+function createSlabCard({ kit = "kit-red", player = "Player", signature = "Auto", number = "10", extraClass = "" }) {
+  const article = document.createElement("article");
+  article.className = `slab-card ${kit} ${extraClass}`.trim();
+  article.dataset.player = player;
+  article.dataset.signature = signature;
+  article.dataset.number = number;
+  article.innerHTML = buildCardMarkup({ player, signature, number });
+  return article;
 }
 
 function renderShows() {
@@ -91,12 +97,16 @@ function renderShows() {
   document.querySelectorAll(".show-card-holder").forEach(holder => {
     const index = Number(holder.dataset.showIndex);
     const show = shows[index];
-    holder.replaceWith(createSlabCard({
+
+    const card = createSlabCard({
       kit: show.kit,
       player: show.player,
       signature: show.signature,
+      number: show.number,
       extraClass: "show-mini"
-    }));
+    });
+
+    holder.replaceWith(card);
   });
 }
 
