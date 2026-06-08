@@ -2,746 +2,154 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Sports Card Agent</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg: #050816;
-      --card-bg: #0f172a;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.15);
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-      --border-subtle: #1f2937;
-      --danger: #f97373;
-      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    * {
-      box-sizing: border-box;
-    }
+  <title>The Card Society | Big Hits For The Society</title>
+  <meta name="description" content="Premium UK football card breaks, high-end card sales and chase services from The Card Society." />
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font);
-      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    .app {
-      width: 100%;
-      max-width: 960px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.92));
-      border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow:
-        0 24px 80px rgba(15, 23, 42, 0.9),
-        0 0 0 1px rgba(15, 23, 42, 0.9);
-      padding: 24px 24px 20px;
-      backdrop-filter: blur(18px);
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .title-block h1 {
-      margin: 0;
-      font-size: 1.4rem;
-      letter-spacing: 0.03em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: var(--text-muted);
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(55, 65, 81, 0.9);
-      color: var(--text-muted);
-    }
-
-    .status-chip {
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    @media (max-width: 800px) {
-      .layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .panel {
-      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
-      border-radius: 14px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 14px 14px 12px;
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .panel-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-    }
-
-    .panel-subtitle {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 12px;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-    }
-
-    input[type="text"],
-    input[type="number"] {
-      background: #020617;
-      border-radius: 9px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 7px 9px;
-      color: var(--text-main);
-      font-size: 0.85rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
-      background: #020617;
-    }
-
-    input::placeholder {
-      color: #4b5563;
-    }
-
-    .extras-row {
-      grid-column: 1 / -1;
-    }
-
-    .hint {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .button-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 10px;
-      gap: 8px;
-    }
-
-    button {
-      border-radius: 999px;
-      border: none;
-      padding: 7px 14px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
-    }
-
-    button:active {
-      transform: translateY(1px);
-      box-shadow: none;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid rgba(55, 65, 81, 0.9);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #22c55e, #4ade80);
-      color: #022c22;
-      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.45);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 14px 40px rgba(34, 197, 94, 0.6);
-    }
-
-    .results {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .result-card {
-      background: radial-gradient(circle at top right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
-      border-radius: 12px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 10px 11px 9px;
-    }
-
-    .result-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-
-    .result-title {
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .result-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .pill-small {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(55, 65, 81, 0.9);
-      color: var(--text-muted);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    @media (max-width: 600px) {
-      .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .metric {
-      background: rgba(15, 23, 42, 0.9);
-      border-radius: 10px;
-      padding: 7px 8px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-    }
-
-    .metric-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .metric-value {
-      margin-top: 2px;
-      font-size: 0.95rem;
-    }
-
-    .metric-value.positive {
-      color: var(--accent);
-    }
-
-    .metric-value.negative {
-      color: var(--danger);
-    }
-
-    .scarcity-bar {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .scarcity-track {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: #020617;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .scarcity-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
-
-    .scarcity-label {
-      white-space: nowrap;
-    }
-
-    .footer {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
-    .error {
-      color: var(--danger);
-      font-size: 0.75rem;
-      margin-top: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
+
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="title-block">
-        <h1>
-          Sports Card Agent
-          <span class="pill">Value • Flip • Scarcity</span>
-        </h1>
-        <p class="subtitle">
-          Type a player, brand, and details. I’ll estimate value, flip profit, and how scarce it is.
-        </p>
-        <div class="badge-row">
-          <span class="badge">Player + Brand + Year + # + Extras</span>
-          <span class="badge">Flip math with fees & grading</span>
-          <span class="badge">Relative scarcity score</span>
-        </div>
-      </div>
-      <div class="status-chip">
-        <span class="status-dot"></span>
-        v0.1 • Frontend only
-      </div>
-    </div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
-    <div class="layout">
-      <!-- LEFT: INPUTS -->
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">Card query</div>
-            <div class="panel-subtitle">Describe the exact card you’re looking up.</div>
-          </div>
-        </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="is-active" href="#home">Home</a>
+        <a href="#breaks">Breaks</a>
+        <a href="#buy-cards">Buy Cards</a>
+        <a href="#sell">Sell Your Cards</a>
+        <a href="#chase">Chase Service</a>
+        <a href="#about">About Us</a>
+      </nav>
 
-        <form id="card-form">
-          <div class="form-grid">
-            <div class="field">
-              <label for="player">Player</label>
-              <input id="player" type="text" placeholder="Bukayo Saka" required />
-            </div>
-
-            <div class="field">
-              <label for="brand">Brand / Set</label>
-              <input id="brand" type="text" placeholder="Prizm, Topps Chrome, Select…" required />
-            </div>
-
-            <div class="field">
-              <label for="year">Year</label>
-              <input id="year" type="number" placeholder="2020" min="1900" max="2100" />
-            </div>
-
-            <div class="field">
-              <label for="number">Card #</label>
-              <input id="number" type="text" placeholder="120, #45, etc." />
-            </div>
-
-            <div class="field extras-row">
-              <label for="extras">Extras / Attributes</label>
-              <input
-                id="extras"
-                type="text"
-                placeholder="silver, refractor, auto, RC, /25, variation…"
-              />
-              <div class="hint">
-                Use anything that narrows it down: parallel, serial number, autograph, rookie, etc.
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="buyPrice">Your buy price (£)</label>
-              <input id="buyPrice" type="number" step="0.01" placeholder="40.00" />
-            </div>
-
-            <div class="field">
-              <label for="feePercent">Marketplace fee %</label>
-              <input id="feePercent" type="number" step="0.1" placeholder="13" />
-            </div>
-
-            <div class="field">
-              <label for="fixedFee">Fixed fee (£)</label>
-              <input id="fixedFee" type="number" step="0.01" placeholder="0.30" />
-            </div>
-
-            <div class="field">
-              <label for="gradingCost">Grading cost (£)</label>
-              <input id="gradingCost" type="number" step="0.01" placeholder="0.00" />
-            </div>
-          </div>
-
-          <div id="error" class="error" style="display:none;"></div>
-
-          <div class="button-row">
-            <button type="button" class="btn-ghost" id="open-db">
-              Open SportsCardDatabase
-            </button>
-            <button type="submit" class="btn-primary">
-              Run agent
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- RIGHT: RESULTS -->
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">Result</div>
-            <div class="panel-subtitle">Estimated value, flip math, and scarcity.</div>
-          </div>
-        </div>
-
-        <div class="results">
-          <div class="result-card" id="result-card" style="display:none;">
-            <div class="result-header">
-              <div>
-                <div class="result-title" id="result-title"></div>
-                <div class="result-meta" id="result-meta"></div>
-              </div>
-              <span class="pill-small" id="result-tag"></span>
-            </div>
-
-            <div class="metrics-grid">
-              <div class="metric">
-                <div class="metric-label">Estimated value</div>
-                <div class="metric-value" id="metric-value"></div>
-              </div>
-              <div class="metric">
-                <div class="metric-label">Net after fees</div>
-                <div class="metric-value" id="metric-net"></div>
-              </div>
-              <div class="metric">
-                <div class="metric-label">Flip profit</div>
-                <div class="metric-value" id="metric-profit"></div>
-              </div>
-            </div>
-
-            <div class="scarcity-bar">
-              <div class="scarcity-track">
-                <div class="scarcity-fill" id="scarcity-fill"></div>
-              </div>
-              <div class="scarcity-label" id="scarcity-label"></div>
-            </div>
-          </div>
-
-          <div id="placeholder" class="result-card">
-            <div class="result-header">
-              <div>
-                <div class="result-title">No card queried yet</div>
-                <div class="result-meta">
-                  Fill in the fields on the left and hit “Run agent”.
-                </div>
-              </div>
-              <span class="pill-small">Waiting</span>
-            </div>
-            <p class="hint">
-              This page is frontend-only. To use real prices, you’ll eventually plug in a backend
-              that scrapes or queries
-              <strong>sportscarddatabase.com</strong> and returns value + scarcity.
-            </p>
-          </div>
-        </div>
+      <div class="header-actions" aria-label="Site actions">
+        <button class="icon-button" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.1a7.3 7.3 0 1 1 5.15-2.13l4.04 4.04-1.42 1.42-4.04-4.04a7.27 7.27 0 0 1-3.73.71Zm0-2a5.3 5.3 0 1 0 0-10.6 5.3 5.3 0 0 0 0 10.6Z"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2a4.9 4.9 0 1 1 0-9.8 4.9 4.9 0 0 1 0 9.8Zm0-2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM4 21.5c.4-4.5 3.55-7.1 8-7.1s7.6 2.6 8 7.1h-2.02c-.4-3.3-2.58-5.1-5.98-5.1s-5.58 1.8-5.98 5.1H4Z"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Basket">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5V6.2a5 5 0 0 1 10 0v1.3h2.2l1.3 14H3.5l1.3-14H7Zm2 0h6V6.2a3 3 0 0 0-6 0v1.3Zm-2.35 2-0.94 10h12.58l-.94-10H17v2.3h-2V9.5H9v2.3H7V9.5h-.35Z"/></svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="footer">
-      <span>
-        v0.1 — UI + flip math. Data source: <a href="http://www.sportscarddatabase.com/Cards.aspx?sp=3" target="_blank" rel="noopener noreferrer">SportsCardDatabase</a>
-      </span>
-      <span>
-        Tip: start by manually copying values from the site, then later wire in an API/backend.
-      </span>
+  <main id="home">
+    <section class="brand-plate shell" aria-label="The Card Society">
+      <a class="brand-logo" href="#home" aria-label="The Card Society home">
+        <span class="logo-mark" aria-hidden="true">
+          <span class="logo-t">T</span>
+          <span class="logo-c">C</span>
+          <span class="logo-s">S</span>
+        </span>
+        <span class="brand-name">The Card Society</span>
+      </a>
+
+      <div class="ornament" aria-hidden="true"><span></span></div>
+
+      <p class="brand-line">Big Hits For The Society.</p>
+      <a class="instagram" href="https://www.instagram.com/TheCardSocietyBreaks" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 2h9.2A5.4 5.4 0 0 1 22 7.4v9.2a5.4 5.4 0 0 1-5.4 5.4H7.4A5.4 5.4 0 0 1 2 16.6V7.4A5.4 5.4 0 0 1 7.4 2Zm0 2A3.4 3.4 0 0 0 4 7.4v9.2A3.4 3.4 0 0 0 7.4 20h9.2a3.4 3.4 0 0 0 3.4-3.4V7.4A3.4 3.4 0 0 0 16.6 4H7.4Zm4.6 3.3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 2a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm5.05-2.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+        @TheCardSocietyBreaks
+      </a>
+    </section>
+
+    <section class="hero shell">
+      <div class="hero-grid">
+        <div class="hero-intro">
+          <div class="hero-card-stack card-stack card-stack-large" aria-hidden="true">
+            <article class="slab-card tilt-left kit-red" data-player="Manchester" data-signature="Auto"></article>
+            <article class="slab-card lift kit-blue" data-player="Chelsea FC" data-signature="Jai"></article>
+            <article class="slab-card tilt-right kit-red" data-player="Liverpool" data-signature="Hit"></article>
+          </div>
+
+          <div class="hero-copy">
+            <h1>Join The Society</h1>
+            <div class="ornament ornament-wide" aria-hidden="true"><span></span></div>
+            <p>The premier destination for card breakers, collectors, and enthusiasts. We bring you the biggest hits, exclusive breaks, high end card sales, and a chase service built around you.</p>
+            <a class="button button-gold" href="https://www.whatnot.com/en-GB/user/thecardsocietybreaks?app=android&sender_id=59279311&sharing_channel=copyLink" target="_blank" rel="noopener">Visit Our Whatnot Page</a>
+            <p class="hero-note">Upcoming shows will appear in this top area.</p>
+          </div>
+        </div>
+
+        <section id="breaks" class="shows" aria-labelledby="shows-title">
+          <div class="section-heading">
+            <h2 id="shows-title">Upcoming Shows</h2>
+            <div class="ornament" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="show-grid" id="showGrid"></div>
+        </section>
+      </div>
+
+      <section id="sell" class="band band-sell" aria-labelledby="sell-title">
+        <div class="band-card-stack card-stack" aria-hidden="true">
+          <article class="slab-card compact tilt-left kit-white" data-player="Tottenham" data-signature="AIA"></article>
+          <article class="slab-card compact lift kit-sky" data-player="Manchester City" data-signature="City"></article>
+          <article class="slab-card compact tilt-right kit-red" data-player="United" data-signature="Auto"></article>
+        </div>
+
+        <div class="round-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M21 35.5 11.5 26l7.5-7.5 8.2 2.6h8.4l9.4-3.8L54 26l-10.2 10.2-4.7.2-7.3 7.3c-2.15 2.15-5.63 2.15-7.78 0L21 40.68c-1.42-1.42-1.42-3.74 0-5.18Zm2.83 2.83 3.02 3.02c.59.59 1.54.59 2.12 0l8.48-8.48h4.7l6.2-6.2-4.35-4.35-7.62 3.08H26.6l-6.5-2.08-2.95 2.95 6.68 6.68 6.35-6.35 2.83 2.83-9.18 8.9Z"/></svg>
+        </div>
+
+        <div class="band-copy">
+          <h2 id="sell-title">Sell Your Cards</h2>
+          <div class="ornament ornament-left" aria-hidden="true"><span></span></div>
+          <p>We are often asked about selling high end cards on our site. We can arrange sales for you for 5% of the selling price, including postage.</p>
+        </div>
+
+        <a class="button button-gold band-button" href="mailto:hello@thecardsociety.co.uk?subject=Card%20Selling%20Enquiry">Enquire About Selling</a>
+      </section>
+
+      <section id="chase" class="band band-chase" aria-labelledby="chase-title">
+        <div class="round-icon magnify-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M27.5 11a16.5 16.5 0 1 1-10.4 29.3L7.4 50l-4.2-4.2 9.7-9.7A16.5 16.5 0 0 1 27.5 11Zm0 6a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Z"/></svg>
+        </div>
+
+        <div class="band-copy chase-copy">
+          <h2 id="chase-title">What’s Your Chase?</h2>
+          <div class="ornament ornament-left" aria-hidden="true"><span></span></div>
+          <p>Looking for a specific card? We offer a service where we help locate the card you are after, negotiate on price, and let you know whether your budget is realistic.</p>
+          <a class="button button-gold" href="mailto:hello@thecardsociety.co.uk?subject=Chase%20Service%20Enquiry">Start Your Chase</a>
+        </div>
+
+        <div class="chase-stage" aria-hidden="true">
+          <article class="slab-card stage-card kit-red" data-player="Liverpool" data-signature="Auto"></article>
+          <article class="slab-card ghost-card ghost-1 kit-blue" data-player="Blue" data-signature=""></article>
+          <article class="slab-card ghost-card ghost-2 kit-red" data-player="Red" data-signature=""></article>
+          <article class="slab-card ghost-card ghost-3 kit-gold" data-player="Gold" data-signature=""></article>
+          <article class="slab-card ghost-card ghost-4 kit-red" data-player="Red" data-signature=""></article>
+          <div class="magnifier-prop"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="reviews" class="reviews shell" aria-labelledby="reviews-title">
+      <div class="section-heading reviews-heading">
+        <h2 id="reviews-title">Reviews</h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </section>
+  </main>
+
+  <footer id="about" class="site-footer">
+    <div class="shell">
+      <strong>The Card Society</strong>
+      <span>Big Hits For The Society · UK Football Cards · Breaks · Sales · Chase Service</span>
     </div>
-  </div>
+  </footer>
 
-  <script>
-    // -----------------------------
-    // Helper: mock lookup function
-    // -----------------------------
-    /**
-     * IMPORTANT:
-     * This is a MOCK. GitHub Pages is static, so you can’t safely scrape
-     * sportscarddatabase.com directly from the browser (CORS + scraping rules).
-     *
-     * For now, this function:
-     *  - Pretends to look up the card
-     *  - Returns a fake estimated value + scarcity score
-     *
-     * Later, you’d replace this with a call to your own backend API that:
-     *  - Scrapes or queries sportscarddatabase.com
-     *  - Returns { estimatedValue, scarcityScore, scarcityLabel }
-     */
-    function mockLookupCard({ player, brand, year, number, extras }) {
-      // Simple heuristic just so it feels alive
-      const baseValue = 20;
-      let value = baseValue;
-
-      const text = (extras || "").toLowerCase();
-
-      if (text.includes("silver") || text.includes("refractor")) value += 25;
-      if (text.includes("auto")) value += 60;
-      if (text.includes("/25") || text.includes("/10") || text.includes("1/1")) value += 80;
-      if (text.includes("rc") || text.includes("rookie")) value += 20;
-
-      // Scarcity score 1–5
-      let scarcityScore = 1;
-      let scarcityLabel = "Base / common";
-
-      if (text.includes("silver") || text.includes("refractor")) {
-        scarcityScore = 2;
-        scarcityLabel = "Parallel";
-      }
-      if (text.includes("/199") || text.includes("/149")) {
-        scarcityScore = 3;
-        scarcityLabel = "Numbered (higher print)";
-      }
-      if (text.includes("/99") || text.includes("/75") || text.includes("/50")) {
-        scarcityScore = 4;
-        scarcityLabel = "Numbered (short print)";
-      }
-      if (text.includes("/25") || text.includes("/10") || text.includes("1/1")) {
-        scarcityScore = 5;
-        scarcityLabel = "Super short print";
-      }
-
-      // Add a tiny bit of variation so different players/brands feel different
-      const hashSeed = (player + brand + (year || "")).length;
-      value += (hashSeed % 7) * 3;
-
-      return {
-        estimatedValue: Math.max(5, Math.round(value)),
-        scarcityScore,
-        scarcityLabel,
-      };
-    }
-
-    // -----------------------------
-    // Flip math
-    // -----------------------------
-    function computeFlip({
-      estimatedValue,
-      buyPrice,
-      feePercent,
-      fixedFee,
-      gradingCost,
-    }) {
-      const value = estimatedValue || 0;
-      const buy = buyPrice || 0;
-      const feePct = (feePercent || 0) / 100;
-      const fixed = fixedFee || 0;
-      const grading = gradingCost || 0;
-
-      const totalFees = value * feePct + fixed + grading;
-      const netAfterFees = value - totalFees;
-      const profit = netAfterFees - buy;
-
-      return {
-        netAfterFees,
-        profit,
-      };
-    }
-
-    // -----------------------------
-    // UI wiring
-    // -----------------------------
-    const form = document.getElementById("card-form");
-    const errorEl = document.getElementById("error");
-    const placeholderEl = document.getElementById("placeholder");
-    const resultCardEl = document.getElementById("result-card");
-
-    const resultTitleEl = document.getElementById("result-title");
-    const resultMetaEl = document.getElementById("result-meta");
-    const resultTagEl = document.getElementById("result-tag");
-
-    const metricValueEl = document.getElementById("metric-value");
-    const metricNetEl = document.getElementById("metric-net");
-    const metricProfitEl = document.getElementById("metric-profit");
-
-    const scarcityFillEl = document.getElementById("scarcity-fill");
-    const scarcityLabelEl = document.getElementById("scarcity-label");
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      errorEl.style.display = "none";
-      errorEl.textContent = "";
-
-      const player = document.getElementById("player").value.trim();
-      const brand = document.getElementById("brand").value.trim();
-      const year = document.getElementById("year").value.trim();
-      const number = document.getElementById("number").value.trim();
-      const extras = document.getElementById("extras").value.trim();
-
-      const buyPrice = parseFloat(document.getElementById("buyPrice").value) || 0;
-      const feePercent = parseFloat(document.getElementById("feePercent").value) || 0;
-      const fixedFee = parseFloat(document.getElementById("fixedFee").value) || 0;
-      const gradingCost = parseFloat(document.getElementById("gradingCost").value) || 0;
-
-      if (!player || !brand) {
-        errorEl.textContent = "Player and brand are required.";
-        errorEl.style.display = "block";
-        return;
-      }
-
-      // 1) Lookup (mock for now)
-      const lookup = mockLookupCard({ player, brand, year, number, extras });
-
-      // 2) Flip math
-      const flip = computeFlip({
-        estimatedValue: lookup.estimatedValue,
-        buyPrice,
-        feePercent,
-        fixedFee,
-        gradingCost,
-      });
-
-      // 3) Render
-      placeholderEl.style.display = "none";
-      resultCardEl.style.display = "block";
-
-      const titleParts = [
-        year || null,
-        brand || null,
-        player || null,
-      ].filter(Boolean);
-
-      resultTitleEl.textContent = titleParts.join(" • ") || "Card";
-
-      const metaParts = [];
-      if (number) metaParts.push(`#${number}`);
-      if (extras) metaParts.push(extras);
-      resultMetaEl.textContent = metaParts.join(" • ") || "No extra attributes";
-
-      resultTagEl.textContent = "Mock value (wire backend later)";
-
-      metricValueEl.textContent = `£${lookup.estimatedValue.toFixed(2)}`;
-      metricNetEl.textContent = `£${flip.netAfterFees.toFixed(2)}`;
-
-      const profit = flip.profit;
-      const profitPrefix = profit >= 0 ? "+" : "−";
-      const profitAbs = Math.abs(profit).toFixed(2);
-
-      metricProfitEl.textContent = `${profitPrefix}£${profitAbs}`;
-      metricProfitEl.classList.toggle("positive", profit >= 0);
-      metricProfitEl.classList.toggle("negative", profit < 0);
-
-      const score = lookup.scarcityScore || 1;
-      const width = (score / 5) * 100;
-      scarcityFillEl.style.width = `${width}%`;
-      scarcityLabelEl.textContent = `${lookup.scarcityLabel} (${score}/5)`;
-    });
-
-    // Open SportsCardDatabase in a new tab for manual checking
-    document.getElementById("open-db").addEventListener("click", () => {
-      window.open("http://www.sportscarddatabase.com/Cards.aspx?sp=3", "_blank");
-    });
-  </script>
+  <script src="assets/script.js"></script>
 </body>
 </html>
